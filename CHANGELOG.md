@@ -11,10 +11,15 @@
 - **Workspace Databases** view in the sidebar: lists the SQLite files of your open folders (checks the file header, skips `node_modules` and similar). New settings `sqliteForge.workspace.*`.
 - Settings are now grouped into categories in the Settings editor. Every existing setting keeps its name and default.
 
-### Premium (new)
-- Schema compare and migration generator, data compare with sync script, snapshots, result charts, test data generator, Excel / JSON Lines / batch export, bulk edit and index advisor. See the README.
-- **SQLite Forge: Free and Premium** page, license activation and deactivation, status bar edition badge (only while a database editor is active), and an Account view in the sidebar.
-- Premium is never shown as an advertisement: a Premium tool explains itself only when you open it.
+### New power tools (free)
+- **Schema compare and migration generator**: compare with another database, a snapshot or the saved file; get a migration script that keeps your data, and apply it with undo.
+- **Data compare** with an INSERT / UPDATE / DELETE sync script.
+- **Snapshots**: named restore points, restore with undo, compare against any snapshot.
+- **Result charts**: bar, line, area, scatter and pie, with hover values and SVG / PNG export.
+- **Test data generator**: realistic rows that respect types, NOT NULL, UNIQUE and foreign keys; seeded and previewed.
+- **Advanced export**: Excel (.xlsx), JSON Lines, and all tables at once.
+- **Bulk edit**: set a value, find and replace, or apply a SQL expression to selected or filtered rows.
+- **Index advisor**: suggests indexes for a query and proves each one against the real query plan.
 
 ### Improvements and fixes
 - Row counts are computed once per change instead of several times (faster edits on large databases).

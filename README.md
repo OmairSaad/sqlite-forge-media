@@ -11,34 +11,7 @@ Click any `.sqlite`, `.sqlite3`, `.db`, `.db3`, `.s3db` or `.sl3` file and it op
 - **Live reload:** when your app writes to the database (including WAL mode), the editor updates on its own.
 - **Private:** your data never leaves your machine. No account, no telemetry.
 
-SQLite Forge is free, and everything above stays free. [**Premium**](#premium) adds professional tools: schema and data compare with generated migrations, snapshots, charts, a test data generator, Excel export, bulk edit and an index advisor.
-
----
-
-## Free and Premium
-
-| | Free | Premium |
-|---|:---:|:---:|
-| Open, browse and edit any SQLite file (WAL included), live reload | ✓ | ✓ |
-| Spreadsheet grid, row details panel, filters, search, pinned columns | ✓ | ✓ |
-| SQL workbench: autocomplete, formatting, EXPLAIN plans, history, saved queries | ✓ | ✓ |
-| Query parameters (`:name`, `@name`, `$name`, `?`) | ✓ | ✓ |
-| Structure editor and New table designer | ✓ | ✓ |
-| Relationship diagram | ✓ | ✓ |
-| Database health: integrity and foreign-key checks, VACUUM, ANALYZE | ✓ | ✓ |
-| Undo / redo, read-only mode | ✓ | ✓ |
-| Import CSV, TSV, JSON; export CSV, JSON, SQL, Markdown and full SQL dumps | ✓ | ✓ |
-| Workspace database finder | ✓ | ✓ |
-| **Schema compare and migration generator** | | ✓ |
-| **Data compare** with sync script | | ✓ |
-| **Snapshots** (named restore points) | | ✓ |
-| **Result charts** (bar, line, area, scatter, pie; SVG / PNG export) | | ✓ |
-| **Test data generator** | | ✓ |
-| **Advanced export:** Excel (.xlsx), JSON Lines, all tables at once | | ✓ |
-| **Bulk edit** (set, find and replace, SQL expression) | | ✓ |
-| **Index advisor** (verified against the query plan) | | ✓ |
-
-Run **SQLite Forge: Free and Premium** from the Command Palette to see your plan and the full comparison.
+Everything in SQLite Forge is free, including the [power tools](#power-tools): schema and data compare with generated migrations, snapshots, charts, a test data generator, Excel export, bulk edit and an index advisor.
 
 ---
 
@@ -134,15 +107,14 @@ The **SQLite Forge** view in the activity bar has three sections:
 
 - **Databases:** open databases with their tables (with row counts), views, indexes, triggers and columns. Right-click for Open, Structure, Select first 100 rows, Copy name, Drop, New query and Export dump.
 - **Workspace Databases:** every SQLite file in your open folders, found when you expand the section (files are checked for the SQLite header, so other `.db` files such as `Thumbs.db` are skipped).
-- **Account:** your edition, and the license actions.
 
 You can also run the current `.sql` file, or the selected text, against an open database from the editor title bar.
 
 ---
 
-## Premium
+## Power tools
 
-Premium is for developers who work with SQLite every day. Each tool runs locally, on your machine, and every change it makes is a single undoable step.
+For developers who work with SQLite every day. Each tool runs locally, on your machine, and every change it makes is a single undoable step.
 
 ### Schema compare and migrations
 
@@ -154,7 +126,7 @@ Compare the open database with another file, another open database, a snapshot, 
 
 Apply it to the open database in one step (undoable, nothing is written until you save), open it in an editor, or copy it.
 
-![Schema compare between a development and a production database](images/v0.6/premium-compare.png)
+![Schema compare between a development and a production database](images/v0.6/compare.png)
 
 ### Data compare
 
@@ -164,45 +136,35 @@ Row-by-row comparison of every table by primary key (or rowid): added, removed a
 
 Save named restore points of a database ("Before migration"), restore them with undo, or compare the current state against any snapshot. Snapshots are stored privately by VS Code, never in your project.
 
-![The Snapshots dialog](images/v0.6/premium-snapshots.png)
+![The Snapshots dialog](images/v0.6/snapshots.png)
 
 ### Result charts
 
 Chart any query result as a bar, line, area, scatter or pie chart: pick the X and Y columns and an optional aggregate. Charts follow your VS Code theme, show values on hover, and export as SVG or PNG.
 
-![A line chart of monthly revenue with a hover tooltip](images/v0.6/premium-chart.png)
+![A line chart of monthly revenue with a hover tooltip](images/v0.6/chart.png)
 
 ### Test data generator
 
 Fill a table with realistic rows. Generators are picked from column names and types (names, emails, dates, prices, URLs, UUIDs, coordinates, status values and more) and can be changed per column. NOT NULL and UNIQUE are respected and foreign keys point at rows that exist. The same seed always gives the same rows, and a preview is shown before anything is inserted.
 
-![The test data generator with column generators and a preview](images/v0.6/premium-data-generator.png)
+![The test data generator with column generators and a preview](images/v0.6/data-generator.png)
 
 ### Bulk edit
 
 Change one column on the selected rows, or on every row that matches the current filters: set a value, find and replace, or apply a SQL expression such as `upper(name)` or `price * 1.1`. A live preview shows how many rows will change, with before and after values.
 
-![Bulk edit with a preview of the rows that will change](images/v0.6/premium-bulk-edit.png)
+![Bulk edit with a preview of the rows that will change](images/v0.6/bulk-edit.png)
 
 ### Index advisor
 
 Click **Suggest indexes** under a query plan. SQLite Forge finds the tables the query reads in full, proposes indexes on the columns it filters, joins and sorts by, and **proves** each one: the index is created inside a savepoint, the plan is read again, and everything is rolled back. You only see indexes SQLite actually uses, with the plan before and after.
 
-![The index advisor suggesting an index that turns a table scan into an index search](images/v0.6/premium-index-advisor.png)
+![The index advisor suggesting an index that turns a table scan into an index search](images/v0.6/index-advisor.png)
 
 ### Advanced export
 
 Export tables and query results to **Excel (.xlsx)** with a bold, frozen header row and filters, or to **JSON Lines**. **Export all tables** writes a single workbook with one sheet per table, or one CSV / JSON / JSON Lines / SQL / Markdown file per table.
-
-### Getting and activating Premium
-
-1. Run **SQLite Forge: Free and Premium** (or click the edition in the status bar while a database is open) and choose a plan.
-2. Your license key arrives by email.
-3. Run **SQLite Forge: Activate Premium License…** and paste the key, or paste it into the page from step 1.
-
-Each activation uses one device slot of your license. Move a license with **SQLite Forge: Deactivate Premium License on This Device**, or remove devices in the customer portal (**SQLite Forge: Manage Subscription**). Without a connection, Premium keeps working for 14 days after the last successful license check.
-
-![The SQLite Forge Premium page](images/v0.6/account-free.png)
 
 ---
 
@@ -248,7 +210,7 @@ Settings are grouped under **SQLite Forge** in the Settings editor.
 | `sqliteForge.workspace.findDatabases` | `true` | List the SQLite files of the open folders in the sidebar |
 | `sqliteForge.workspace.exclude` | `**/{node_modules,.git,…}/**` | Folders to skip when looking for databases |
 | `sqliteForge.workspace.maxResults` | `200` | Maximum databases listed in the sidebar |
-| `sqliteForge.snapshots.maxPerDatabase` | `20` | Snapshots kept per database (Premium) |
+| `sqliteForge.snapshots.maxPerDatabase` | `20` | Snapshots kept per database |
 
 ## Troubleshooting
 
@@ -257,38 +219,27 @@ Settings are grouped under **SQLite Forge** in the Settings editor.
 - **Save asks about a write-ahead log.** Another program has the database open in WAL mode. Close that program first, then save, so it doesn't overwrite your changes.
 - **Undo isn't available.** Undo is off for files over 128 MB and while a transaction you started with `BEGIN` is still open. Hover the undo button to see why.
 - **Large files feel slow.** The whole database is loaded into memory (SQLite compiled to WebAssembly), so files of several hundred MB need a matching amount of RAM. Long queries also block until they finish.
-- **"Premium licenses are not on sale yet."** Your installed version was built before sales opened. Update the extension.
-- **A license key is refused.** Check that you pasted the whole key. If it says the device limit is reached, deactivate SQLite Forge on another device or in the customer portal.
-- **Premium says "paused" or "offline".** The license couldn't be verified. Connect to the internet and run **SQLite Forge: Check Premium License Now**.
 
 ## Privacy
 
-- Your databases never leave your machine. SQLite Forge has no telemetry and no analytics.
-- The **Free** edition never connects to the internet.
-- With a **Premium** license, SQLite Forge contacts Polar.sh (the reseller) only to activate, check or deactivate your license key: about once a day (hourly while the license server can't be reached), plus when you click Check now. It sends the license key, the store's organization ID and a device label of the form `VS Code on Windows (3f2a91c0)`. The label holds a short hash of VS Code's anonymous machine ID, so you can tell your devices apart in the customer portal; it includes no hostname or user name.
+- Your databases never leave your machine. SQLite Forge has no telemetry and no analytics, needs no account, and never connects to the internet.
 - Snapshots are stored in VS Code's private extension storage on your machine.
 
 ## Security
 
-- Your license key is kept in VS Code's secret storage (your operating system's keychain), never in settings or plain files.
-- The extension contains no secret or access token; the license endpoints it uses are designed for public clients.
 - The editor webview runs with a strict Content Security Policy (scripts only with a per-load random nonce, no remote content).
 - Read-only mode is enforced by SQLite itself (`PRAGMA query_only`), not only by the user interface.
 - Report security issues privately through [GitHub security advisories](https://github.com/OmairSaad/sqlite-forge-media/security/advisories/new).
 
 ## FAQ
 
-**Will the features I use today stay free?** Yes. Everything that existed before Premium, and the new diagram, health checks, undo, read-only mode, query parameters and workspace finder, is free and stays free.
+**Is it really free?** Yes. Every feature described on this page is free, with no account and no sign-up.
 
-**Does it work offline?** Completely. Premium also works offline for 14 days after the last successful license check.
+**Does it work offline?** Completely.
 
 **Does SQLite Forge change my file when I just look at it?** No. Nothing is written until you save, and read-only mode makes accidental changes impossible.
 
-**How many devices can I use Premium on?** As many as your license allows (shown on the Premium page). Each VS Code installation uses one.
-
-**What happens when a subscription ends?** The Premium tools lock again at the next license check. Your databases, snapshots and everything Free keep working.
-
-**Where do I report bugs or ask for features?** In the [issue tracker](https://github.com/OmairSaad/sqlite-forge-media/issues). The core of SQLite Forge is MIT-licensed ([LICENSE](LICENSE)); the Premium tools are under the [SQLite Forge Premium License](LICENSE-PREMIUM.md).
+**Where do I report bugs or ask for features?** In the [issue tracker](https://github.com/OmairSaad/sqlite-forge-media/issues). License terms are in [LICENSE](LICENSE).
 
 ## Good to know
 
