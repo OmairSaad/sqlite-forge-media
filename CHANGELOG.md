@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+- **Every tool is free.** Schema and data compare, snapshots, charts, the test data generator, Excel / JSON Lines / batch export, bulk edit and the index advisor no longer show as locked "Premium" tools. No license, account or internet connection is needed for anything.
+- Removed the Premium labels, badges, status bar item, Account view and license commands.
+
 ## 0.6.0
 
 ### New and free
